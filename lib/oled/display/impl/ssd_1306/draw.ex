@@ -1,8 +1,6 @@
 defmodule OLED.Display.Impl.SSD1306.Draw do
   @moduledoc false
 
-  use Bitwise, only_operators: true
-
   def put_pixel(%{width: w, height: h} = state, x, y, opts)
       when x >= 0 and x < w and y >= 0 and y < h do
     %{buffer: buffer, width: width} = state
@@ -19,7 +17,7 @@ defmodule OLED.Display.Impl.SSD1306.Draw do
     np =
       case mode do
         :normal -> np
-        :xor -> p ^^^ np
+        :xor -> Bitwise.bxor(p, np)
       end
 
     buffer = <<prev::bitstring, np::1, next::bitstring>>

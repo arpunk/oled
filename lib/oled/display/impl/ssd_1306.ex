@@ -7,14 +7,14 @@ defmodule OLED.Display.Impl.SSD1306 do
     SPI
   }
 
-  use Bitwise, only_operators: true
+  import Bitwise
   import OLED.Display.Helper, only: [validate_config: 2]
 
   @ssd1306_setcontrast 0x81
   @ssd1306_displayallon_resume 0xA4
   # @ssd1306_displayallon 0xA5
   @ssd1306_normaldisplay 0xA6
-  # @ssd1306_invertdisplay 0xA7
+  @ssd1306_invertdisplay 0xA7
   @ssd1306_displayon 0xAF
   @ssd1306_displayoff 0xAE
   @ssd1306_setdisplayoffset 0xD3
@@ -29,7 +29,7 @@ defmodule OLED.Display.Impl.SSD1306 do
   @ssd1306_memorymode 0x20
   @ssd1306_columnaddr 0x21
   @ssd1306_pageaddr 0x22
-  # @ssd1306_comscaninc 0xC0
+  @ssd1306_comscaninc 0xC0
   @ssd1306_comscandec 0xC8
   @ssd1306_segremap 0xA0
   @ssd1306_chargepump 0x8D
@@ -109,8 +109,8 @@ defmodule OLED.Display.Impl.SSD1306 do
     |> command([@ssd1306_setstartline ||| 0x0])
     |> set_chargepump()
     |> command([@ssd1306_memorymode, 0])
-    |> command([@ssd1306_segremap ||| 0x1])
-    |> command([@ssd1306_comscandec])
+    |> command([@ssd1306_segremap &&& Bitwise.bnot(0x1)])
+    |> command([@ssd1306_comscaninc])
     |> set_compins()
     |> set_contrast()
     |> set_precharge()
